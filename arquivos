@@ -1,0 +1,39 @@
+#include <stdio.h>
+#include <stdlib.h> 
+
+float mediaPond(float a, float b, float c){
+    float soma = a*2 + b*3 + c*5;
+    return soma/10;
+}
+
+int main() {
+    FILE *arquivo_entrada, *arquivo_saida;
+    float num1, num2, num3, media;
+
+
+    arquivo_entrada = fopen("/home/kurumi/entrada.txt", "r");
+    if (arquivo_entrada == NULL) {
+        printf("Erro ao abrir o arquivo de entrada.txt!\n");
+        return 1;
+    }
+
+    arquivo_saida = fopen("/home/kurumi/saída.txt", "w");
+    if (arquivo_saida == NULL) {
+        printf("Erro ao criar o arquivo saída.txt");
+        fclose(arquivo_entrada);
+        return 1;
+    }
+
+    while (fscanf(arquivo_entrada, "%f %f %f", &num1, &num2, &num3) == 3) {
+        media = mediaPond(num1, num2, num3);
+        fprintf(arquivo_saida, "%f\n", media);
+    }
+
+    fclose(arquivo_entrada);
+    fclose(arquivo_saida);
+
+    printf("Processamento concluído! Verifique o arquivo saida.txt. \n");
+
+    return 0;
+}
+
